@@ -140,11 +140,14 @@ public class IssueBook extends javax.swing.JFrame {
             txtduedate.requestFocus();
         } else {
             try {
-                pst = con.prepareStatement("UPDATE BOOK SET STATUS=?,ISSUEDATE=?,DUEDATE=?,STUDENTID=?");
+                pst = con.prepareStatement("UPDATE BOOK SET STATUS=?, ISSUEDATE=?, DUEDATE=?, STUDENTID=? WHERE ID=?");
                 pst.setString(1, "ISSUED");
                 pst.setString(2, txtissuedate.getText());
                 pst.setString(3, txtduedate.getText());
                 pst.setString(4, txtstudentid.getText());
+                pst.setString(5, txtbookid.getText()); 
+                pst.executeUpdate();
+
                 pst.executeUpdate();
 
                 JOptionPane.showMessageDialog(this, "Book Issued");

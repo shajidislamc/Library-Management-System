@@ -15,7 +15,7 @@ public class Connect {
             con = DriverManager.getConnection(
                 "jdbc:mysql://localhost:3306/library",
                 "root",
-                "YOUR_MYSQL_PASSWORD"
+                "YOUR_PASSWORD"
             );
         } catch (SQLException ex) {
             ex.printStackTrace();
